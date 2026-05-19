@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>中学受験AI活用 学年別チェックリスト｜あいこ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --coral:   #FF6B6B;
+  --coral-lt:#FFF0F0;
+  --navy:    #1A2B4B;
+  --navy-lt: #EEF1F7;
+  --gold:    #E8A02A;
+  --gold-lt: #FEF6E4;
+  --mint:    #3A9E7A;
+  --mint-lt: #E5F6EF;
+  --red:     #C0392B;
+  --red-lt:  #FDECEA;
+  --cream:   #FFF9F2;
+  --light:   #F7F5F2;
+  --border:  #E2DDD7;
+  --text:    #222222;
+  --muted:   #7A7A8C;
+}
+
+html { font-size: 12.5px; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #D0CBC5;
+  color: var(--text);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ── PAGE ── */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  background: var(--cream);
+  margin: 8mm auto;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+}
+
+/* ══════ SHARED ══════ */
+
+/* rainbow stripe */
+.rainbow {
+  height: 5px;
+  background: linear-gradient(90deg,
+    var(--mint) 0%,var(--mint) 20%,
+    var(--coral) 20%,var(--coral) 40%,
+    var(--gold) 40%,var(--gold) 60%,
+    var(--navy) 60%,var(--navy) 80%,
+    var(--red) 80%,var(--red) 100%);
+}
+
+/* section headings */
+.sec-head {
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 7px;
+}
+.sec-dot {
+  flex-shrink: 0; width: 10px; height: 10px; border-radius: 50%;
+}
+.sec-title { font-size: 10px; font-weight: 700; color: var(--navy); letter-spacing:.1em; text-transform: uppercase; }
+
+/* period card */
+.period-card {
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(26,43,75,.07);
+  margin-bottom: 10px;
+}
+
+.pc-head {
+  padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; overflow: hidden;
+}
+.pc-head::after {
+  content: '';
+  position: absolute; top: -15px; right: -15px;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(255,255,255,.12);
+}
+
+.ph-left { display: flex; align-items: center; gap: 10px; }
+.ph-icon { font-size: 22px; }
+.ph-text {}
+.ph-grade { font-size: 8px; color: rgba(255,255,255,.7); letter-spacing:.12em; font-weight: 500; }
+.ph-title { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2; }
+.ph-goal {
+  font-size: 9px; color: rgba(255,255,255,.85);
+  background: rgba(255,255,255,.15);
+  border-radius: 6px; padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+/* mint */
+.pc-mint .pc-head  { background: var(--mint); }
+.pc-mint .sec-dot  { background: var(--mint); }
+/* coral */
+.pc-coral .pc-head { background: var(--coral); }
+.pc-coral .sec-dot { background: var(--coral); }
+/* gold */
+.pc-gold .pc-head  { background: var(--gold); }
+.pc-gold .sec-dot  { background: var(--gold); }
+/* navy */
+.pc-navy .pc-head  { background: var(--navy); }
+.pc-navy .sec-dot  { background: var(--navy); }
+/* red */
+.pc-red .pc-head   { background: var(--red); }
+.pc-red .sec-dot   { background: var(--red); }
+
+.pc-body { background: #fff; padding: 10px 14px; }
+
+/* checklist cols */
+.check-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check-col {}
+.check-col-title {
+  font-size: 8px; font-weight: 700; color: var(--muted);
+  letter-spacing:.12em; text-transform: uppercase;
+  margin-bottom: 5px; padding-bottom: 3px;
+  border-bottom: 1px dashed var(--border);
+}
+.check-list { display: flex; flex-direction: column; gap: 4px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 5px 7px; border-radius: 7px;
+  background: var(--light);
+  font-size: 9.5px; color: var(--text); line-height: 1.55;
+}
+.check-box {
+  flex-shrink: 0; width: 14px; height: 14px;
+  border-radius: 3px; border: 1.5px solid var(--border);
+  background: #fff; margin-top: 2px;
+}
+/* color accent on check-box left border */
+.pc-mint  .check-box { border-color: var(--mint); }
+.pc-coral .check-box { border-color: var(--coral); }
+.pc-gold  .check-box { border-color: var(--gold); }
+.pc-navy  .check-box { border-color: var(--navy); }
+.pc-red   .check-box { border-color: var(--red); }
+
+.check-item strong { font-weight: 700; }
+
+/* parent tip strip */
+.parent-strip {
+  margin-top: 7px; border-radius: 8px; padding: 7px 10px;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.pc-mint  .parent-strip { background: var(--mint-lt); border-left: 2.5px solid var(--mint); }
+.pc-coral .parent-strip { background: var(--coral-lt); border-left: 2.5px solid var(--coral); }
+.pc-gold  .parent-strip { background: var(--gold-lt);  border-left: 2.5px solid var(--gold); }
+.pc-navy  .parent-strip { background: var(--navy-lt);  border-left: 2.5px solid var(--navy); }
+.pc-red   .parent-strip { background: var(--red-lt);   border-left: 2.5px solid var(--red); }
+.ps-label { font-size: 8px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.pc-mint  .ps-label { color: var(--mint); }
+.pc-coral .ps-label { color: var(--coral); }
+.pc-gold  .ps-label { color: var(--gold); }
+.pc-navy  .ps-label { color: var(--navy); }
+.pc-red   .ps-label { color: var(--red); }
+.ps-text { font-size: 9px; color: var(--text); line-height: 1.65; }
+
+/* page footer */
+.page-footer {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 5px;
+}
+.pf-text {
+  position: absolute; bottom: 11px; left: 0; right: 0;
+  display: flex; justify-content: space-between; padding: 0 24px;
+}
+.pft-brand { font-size: 7.5px; color: var(--muted); }
+.pft-page  { font-size: 7.5px; color: var(--muted); }
+
+/* ══════════════════════
+   PAGE 1 SPECIFIC
+══════════════════════ */
+
+.p1-header {
+  background: var(--navy);
+  padding: 16px 24px 14px;
+  position: relative; overflow: hidden;
+}
+.p1-header::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(255,107,107,.12);
+}
+.p1-header::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 10px; background: var(--cream);
+  clip-path: ellipse(52% 100% at 50% 100%);
+}
+.p1h-row { display: flex; align-items: flex-start; justify-content: space-between; }
+.p1h-kicker {
+  font-size: 8px; color: rgba(255,255,255,.45);
+  letter-spacing: .2em; text-transform: uppercase; margin-bottom: 4px;
+}
+.p1h-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px; font-weight: 700; color: #fff; line-height: 1.3;
+}
+.p1h-title em { color: var(--coral); font-style: normal; }
+.p1h-sub { font-size: 9.5px; color: rgba(255,255,255,.55); margin-top: 5px; line-height: 1.6; }
+.p1h-badge {
+  flex-shrink: 0;
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 10px; padding: 8px 14px; text-align: center;
+}
+.p1h-badge-label { font-size: 8px; color: rgba(255,255,255,.5); letter-spacing: .1em; display: block; }
+.p1h-badge-val   { font-size: 14px; font-weight: 900; color: var(--coral); }
+
+/* legend */
+.legend {
+  margin: 14px 24px 0;
+  background: var(--light); border-radius: 10px; padding: 9px 14px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.lg-label { font-size: 8px; font-weight: 700; color: var(--muted); letter-spacing:.1em; flex-shrink: 0; }
+.lg-items { display: flex; gap: 8px; flex-wrap: wrap; }
+.lg-item  { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--text); }
+.lg-dot   { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.lg-how {
+  margin-left: auto; font-size: 9px; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.lg-how-icon { font-size: 14px; }
+
+.p1-content { padding: 12px 24px 0; }
+.p1-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ══════════════════════
+   PAGE 2 SPECIFIC
+══════════════════════ */
+
+.p2-header {
+  background: linear-gradient(135deg, var(--gold) 0%, #C88820 100%);
+  padding: 11px 24px 10px;
+  position: relative; overflow: hidden;
+}
+.p2-header::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 8px; background: var(--cream);
+  clip-path: ellipse(52% 100% at 50% 100%);
+}
+.p2h-inner { display: flex; align-items: center; justify-content: space-between; }
+.p2h-title { font-family: 'Noto Serif JP', serif; font-size: 13px; font-weight: 700; color: #fff; }
+.p2h-sub   { font-size: 9px; color: rgba(255,255,255,.7); }
+.p2h-badge { font-size: 9px; font-weight: 700; background: rgba(255,255,255,.2); color: #fff; padding: 3px 10px; border-radius: 20px; }
+.p2-content { padding: 12px 24px 0; }
+
+/* ══════════════════════
+   PAGE 3 SPECIFIC
+══════════════════════ */
+
+.p3-header {
+  background: linear-gradient(135deg, var(--navy) 0%, #253A60 100%);
+  padding: 11px 24px 10px; position: relative; overflow: hidden;
+}
+.p3-header::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 8px; background: var(--cream);
+  clip-path: ellipse(52% 100% at 50% 100%);
+}
+.p3h-inner { display: flex; align-items: center; justify-content: space-between; }
+.p3h-title { font-family: 'Noto Serif JP', serif; font-size: 13px; font-weight: 700; color: #fff; }
+.p3h-sub   { font-size: 9px; color: rgba(255,255,255,.6); }
+
+/* NG section */
+.ng-section { padding: 12px 24px 0; }
+.ng-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; gap: 8px; margin-bottom: 4px;
+}
+.ng-title::before { content: ''; width: 4px; height: 15px; background: var(--red); display: inline-block; border-radius: 2px; }
+.ng-sub { font-size: 9px; color: var(--muted); margin-bottom: 9px; line-height: 1.6; }
+.ng-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ng-card {
+  background: #fff; border-radius: 10px; overflow: hidden;
+  border: 1.5px solid rgba(192,57,43,.2);
+}
+.ng-card-head {
+  background: var(--red-lt); padding: 7px 12px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(192,57,43,.1);
+}
+.ng-icon { font-size: 16px; }
+.ng-card-title { font-size: 10px; font-weight: 700; color: var(--red); }
+.ng-card-body { padding: 8px 12px; }
+.ng-desc { font-size: 9px; color: var(--text); line-height: 1.65; margin-bottom: 5px; }
+.ng-instead {
+  font-size: 8.5px; color: var(--mint); font-weight: 700;
+  background: var(--mint-lt); padding: 4px 8px; border-radius: 6px;
+}
+.ng-instead::before { content: '✅ 代わりに：'; }
+
+/* series map */
+.series-section { padding: 10px 24px 0; }
+.sr-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 13px; font-weight: 700; color: var(--navy);
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+}
+.sr-title::before { content: ''; width: 4px; height: 15px; background: var(--coral); display: inline-block; border-radius: 2px; }
+.series-map { display: flex; flex-direction: column; gap: 7px; }
+.sm-item {
+  display: flex; align-items: stretch; gap: 0;
+  border-radius: 10px; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(26,43,75,.07);
+}
+.sm-num {
+  flex-shrink: 0; width: 36px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 900; color: #fff;
+}
+.sm-1 .sm-num { background: var(--mint); }
+.sm-2 .sm-num { background: var(--coral); }
+.sm-3 .sm-num { background: var(--navy); }
+.sm-body {
+  flex: 1; background: #fff; padding: 8px 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sm-info {}
+.sm-vol  { font-size: 8px; color: var(--muted); letter-spacing:.1em; text-transform: uppercase; }
+.sm-name { font-size: 11px; font-weight: 700; color: var(--navy); }
+.sm-desc { font-size: 9px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.sm-meta { margin-left: auto; text-align: right; flex-shrink: 0; }
+.sm-price { font-size: 13px; font-weight: 900; }
+.sm-1 .sm-price { color: var(--mint); }
+.sm-2 .sm-price { color: var(--coral); }
+.sm-3 .sm-price { color: var(--navy); }
+.sm-bonus { font-size: 8px; color: var(--muted); }
+.sm-current {
+  flex-shrink: 0; align-self: center;
+  background: var(--navy); color: #fff;
+  font-size: 8px; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+}
+
+/* total bar */
+.total-bar {
+  margin: 8px 24px 0;
+  background: var(--navy); border-radius: 10px; padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tb-label { font-size: 10px; color: rgba(255,255,255,.7); }
+.tb-val   { font-size: 16px; font-weight: 900; color: var(--coral); }
+.tb-sub   { font-size: 8.5px; color: rgba(255,255,255,.5); }
+
+/* CTA final */
+.cta-final {
+  margin: 10px 24px 0;
+  background: linear-gradient(135deg, var(--coral-lt) 0%, #FFF5EE 100%);
+  border-radius: 12px; padding: 12px 16px;
+  border: 1.5px solid rgba(255,107,107,.2);
+  display: flex; gap: 14px; align-items: center;
+}
+.cf-left {}
+.cf-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 12px; font-weight: 700; color: var(--navy); line-height: 1.4; margin-bottom: 4px;
+}
+.cf-title em { color: var(--coral); font-style: normal; }
+.cf-desc { font-size: 9px; color: var(--muted); line-height: 1.65; }
+.cf-right { flex-shrink: 0; text-align: center; }
+.cf-note  { font-size: 9px; color: var(--muted); margin-bottom: 4px; }
+.cf-btn {
+  display: block; background: var(--coral); color: #fff;
+  font-size: 9px; font-weight: 700; padding: 6px 14px;
+  border-radius: 20px; text-align: center; letter-spacing: .08em;
+}
+
+/* print */
+@media print {
+  body { background: #fff; }
+  .page { margin: 0; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  @page { size: A4; margin: 0; }
+}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  const correctPassword = "aiko2026"; // ←ここをお好きなパスワードに変えてください
+  const input = prompt("🔐 NOTE記事内のパスワードを入力してください");
+  if(input !== correctPassword){
+    document.body.innerHTML = "<div style='text-align:center;padding:60px;font-family:sans-serif;'><h2>🚫 パスワードが違います</h2><p>NOTE記事をご確認のうえ、再度アクセスしてください。</p></div>";
+    throw new Error("Access denied");
+  }
+})();
+</script>
+
+<!-- ═══════════════════════════════════════
+     PAGE 1 : COVER + 3〜4年生 + 5年生
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="rainbow"></div>
+
+  <!-- HEADER -->
+  <div class="p1-header">
+    <div class="p1h-row">
+      <div>
+        <div class="p1h-kicker">あいこ｜AIのある生き方 ｜ AI時代の中学受験・親の戦略 特典 Vol.3</div>
+        <div class="p1h-title">中学受験<em>AI活用</em><br>学年別チェックリスト</div>
+        <div class="p1h-sub">3年生から6年2月本番まで、「今の時期にすべきAI活用」が一目でわかります</div>
+      </div>
+      <div class="p1h-badge">
+        <span class="p1h-badge-label">無料特典 PDF</span>
+        <span class="p1h-badge-val">Vol.3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="lg-label">時期カラー：</div>
+    <div class="lg-items">
+      <div class="lg-item"><div class="lg-dot" style="background:var(--mint)"></div>3〜4年生</div>
+      <div class="lg-item"><div class="lg-dot" style="background:var(--coral)"></div>5年生</div>
+      <div class="lg-item"><div class="lg-dot" style="background:var(--gold)"></div>6年前半</div>
+      <div class="lg-item"><div class="lg-dot" style="background:var(--navy)"></div>6年後半</div>
+      <div class="lg-item"><div class="lg-dot" style="background:var(--red)"></div>本番前最終週</div>
+    </div>
+    <div class="lg-how">
+      <div class="lg-how-icon">☑</div>
+      <div>できたらチェック → 全部埋まったら次の期へ</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="p1-content">
+    <div class="p1-cols">
+
+      <!-- 3〜4年生 -->
+      <div class="period-card pc-mint">
+        <div class="pc-head">
+          <div class="ph-left">
+            <div class="ph-icon">🌱</div>
+            <div class="ph-text">
+              <div class="ph-grade">3〜4年生 ｜ PHASE 1</div>
+              <div class="ph-title">習慣形成期</div>
+            </div>
+          </div>
+          <div class="ph-goal">目標：AIと仲良くなる</div>
+        </div>
+        <div class="pc-body">
+          <div class="check-cols">
+            <div class="check-col">
+              <div class="check-col-title">🤖 AI活用チェック</div>
+              <div class="check-list">
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>AIに「なぜ？」を聞く習慣が週3回以上できている</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>AIにキャラクター役をさせて楽しく学んだ経験がある</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>親子でAIに質問する「10分セッション」を習慣化した</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>「答えを聞く前に5分考える」ルールを決めた</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>AIが答えてくれたことを親に話す練習をしている</div>
+                </div>
+              </div>
+            </div>
+            <div class="check-col">
+              <div class="check-col-title">📚 学習内容チェック</div>
+              <div class="check-list">
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>算数の四則演算・文章題の基礎をAIで確認している</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>国語の語彙をAIで「たとえ話付き」で学んでいる</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>理科・社会の「なぜ？」系疑問をAIで探求している</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>読書感想文や作文でAIに構成を手伝ってもらった</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>英語に興味があればDuolingoを試してみた</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="parent-strip">
+            <div class="ps-label">👨‍👩‍👧 親のポイント</div>
+            <div class="ps-text">この時期は「成績より習慣」。「なぜ？」を一緒に楽しむ姿勢を見せるだけでOK。AIを「答えをくれる機械」ではなく「一緒に考える友達」として紹介してあげてください。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5年生 -->
+      <div class="period-card pc-coral">
+        <div class="pc-head">
+          <div class="ph-left">
+            <div class="ph-icon">🔥</div>
+            <div class="ph-text">
+              <div class="ph-grade">5年生 ｜ PHASE 2</div>
+              <div class="ph-title">基礎完成期</div>
+            </div>
+          </div>
+          <div class="ph-goal">目標：穴を潰して基礎固め</div>
+        </div>
+        <div class="pc-body">
+          <div class="check-cols">
+            <div class="check-col">
+              <div class="check-col-title">🤖 AI活用チェック</div>
+              <div class="check-list">
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>AIで「苦手単元の診断問題3段階」を試した</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>塾で習った単元をAIで復習する習慣がある</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>AIに3ヶ月の学習スケジュールを立ててもらった</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>「答えを言わない型」プロンプトを使いこなしている</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>間違えた問題の「なぜ間違えたか」をAIで分析した</div>
+                </div>
+              </div>
+            </div>
+            <div class="check-col">
+              <div class="check-col-title">📚 学習内容チェック</div>
+              <div class="check-list">
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div><strong>算数</strong>：特殊算（つるかめ・速さ・割合）の基礎型を習得</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div><strong>国語</strong>：読解の「根拠を文章から探す」習慣をAIで練習</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div><strong>理科</strong>：植物・昆虫・天体の暗記をAIクイズで仕上げ</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div><strong>社会</strong>：地理の都道府県・産業をAI表整理で完成</div>
+                </div>
+                <div class="check-item">
+                  <div class="check-box"></div>
+                  <div>模試の結果をAIで「弱点マップ化」した経験がある</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="parent-strip">
+            <div class="ps-label">👨‍👩‍👧 親のポイント</div>
+            <div class="ps-text">5年生は中学受験の「勝負の年」。基礎の穴を6年生に持ち込まないことが最重要。AIで穴を見つけたら「責める」のではなく「見つかってよかった」と声をかけてください。</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /p1-cols -->
+  </div><!-- /p1-content -->
+
+  <div class="pf-text">
+    <div class="pft-brand">あいこ｜AIのある生き方 © 2025｜note.com/fast_tucan8735</div>
+    <div class="pft-page">1 / 3</div>
+  </div>
+  <div class="page-footer"><div class="rainbow" style="height:5px;position:absolute;bottom:0;left:0;right:0;"></div></div>
+</div><!-- /page1 -->
+
+
+<!-- ═══════════════════════════════════════
+     PAGE 2 : 6年前半 + 6年後半 + 本番前最終週
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="rainbow"></div>
+
+  <div class="p2-header">
+    <div class="p2h-inner">
+      <div>
+        <div class="p2h-title">受験本番へ——6年生の戦略と最終調整</div>
+        <div class="p2h-sub">この時期のAI活用が「仕上げの質」を決めます</div>
+      </div>
+      <div class="p2h-badge">2 / 3</div>
+    </div>
+  </div>
+
+  <div class="p2-content">
+
+    <!-- 6年前半 -->
+    <div class="period-card pc-gold">
+      <div class="pc-head">
+        <div class="ph-left">
+          <div class="ph-icon">⚙️</div>
+          <div class="ph-text">
+            <div class="ph-grade">6年生 4月〜9月 ｜ PHASE 3</div>
+            <div class="ph-title">応用展開期</div>
+          </div>
+        </div>
+        <div class="ph-goal">目標：過去問分析と弱点補強</div>
+      </div>
+      <div class="pc-body">
+        <div class="check-cols">
+          <div class="check-col">
+            <div class="check-col-title">🤖 AI活用チェック</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>過去問の解けなかった問題をAIで「原因分析」した</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>志望校の出題傾向をAIで整理し塾の先生に確認した</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>AIに残り期間の学習ロードマップを作ってもらった</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>算数の「解き方の手順」をAIでステップ化して暗記した</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>国語の記述答案をAIに添削してもらう習慣がある</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>社会の時事問題をAIで毎月1回まとめている</div>
+              </div>
+            </div>
+          </div>
+          <div class="check-col">
+            <div class="check-col-title">📚 学習内容チェック</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div><strong>算数</strong>：場合の数・図形の複合問題をAIで反復練習</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div><strong>国語</strong>：記述問題の「型」（主張→根拠→まとめ）を習得</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div><strong>理科</strong>：計算問題（電気・てこ・水溶液）をAIで体系化</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div><strong>社会</strong>：歴史の流れを因果関係でAIストーリー学習</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>志望校の頻出分野TOP3を特定して集中練習している</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>模試→AIで弱点分析→補強問題のサイクルができている</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="parent-strip">
+          <div class="ps-label">👨‍👩‍👧 親のポイント</div>
+          <div class="ps-text">この時期、親が最もやってはいけないのは「他の子と比べる声かけ」。AIで弱点が見えてきたとき「まだこんなにある」ではなく「ここを仕上げれば完成する」という言葉に変えてください。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6年後半 -->
+    <div class="period-card pc-navy">
+      <div class="pc-head">
+        <div class="ph-left">
+          <div class="ph-icon">🎯</div>
+          <div class="ph-text">
+            <div class="ph-grade">6年生 10月〜1月 ｜ PHASE 4</div>
+            <div class="ph-title">仕上げ期</div>
+          </div>
+        </div>
+        <div class="ph-goal">目標：新知識より「確実に出せる」状態に</div>
+      </div>
+      <div class="pc-body">
+        <div class="check-cols">
+          <div class="check-col">
+            <div class="check-col-title">🤖 AI活用チェック</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>AIで「間違えやすいパターン集」を作って毎日確認</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>時事問題・暗記系の最終確認をAIクイズで完了</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>本番前のAIスケジュールを「残り○日」で設定した</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>AIを「新しいことを学ぶ」より「確認と復習」に絞った</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>子どもがAIを「自分から使う」習慣になっている</div>
+              </div>
+            </div>
+          </div>
+          <div class="check-col">
+            <div class="check-col-title">🧠 精神面チェック</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>「今日やること」を子どもが自分で決められている</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>ミスを「責める」ではなく「分析する」空気が家にある</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>親がAIに「子どもへの声かけ」を相談した経験がある</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>「合格=ゴール」でなく「学び=目的」を子どもと共有</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>睡眠・食事・気分転換を「受験の一部」として設計している</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="parent-strip">
+          <div class="ps-label">👨‍👩‍👧 親のポイント</div>
+          <div class="ps-text">この時期のAIは「新しい知識を入れるツール」ではなく「今ある力を整理するツール」。詰め込みより「自信をつける確認」に使ってください。親が落ち着いていることが子どもの安定につながります。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 本番前最終週 -->
+    <div class="period-card pc-red">
+      <div class="pc-head">
+        <div class="ph-left">
+          <div class="ph-icon">🏁</div>
+          <div class="ph-text">
+            <div class="ph-grade">本番前 最終1週間 ｜ PHASE 5</div>
+            <div class="ph-title">本番直前調整期</div>
+          </div>
+        </div>
+        <div class="ph-goal">目標：ピークを本番に合わせる</div>
+      </div>
+      <div class="pc-body">
+        <div class="check-cols">
+          <div class="check-col">
+            <div class="check-col-title">🤖 AI活用チェック（最終週）</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>AIで「今まで間違えた問題の傾向まとめ」を最終確認</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>暗記科目（理科・社会）をAI穴埋め問題で10分確認</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>AIに「本番の朝の気持ちの整え方」を相談してみた</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>本番3日前からはAI学習を「軽め」に切り替えた</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>前夜はAIを使わず、気持ちを落ち着かせることを優先した</div>
+              </div>
+            </div>
+          </div>
+          <div class="check-col">
+            <div class="check-col-title">💬 親の言葉かけチェック</div>
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>「今まで頑張ってきたね」という事実を伝えた</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>「結果より、全力を出せれば十分」と心から伝えた</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>「どんな結果でも大好きだよ」を言葉にして伝えた</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>前夜の食事・就寝時間を平常運転に保った</div>
+              </div>
+              <div class="check-item">
+                <div class="check-box"></div>
+                <div>当日朝は「今日は楽しんでおいで」で送り出した</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="parent-strip">
+          <div class="ps-label">🌟 元教員より</div>
+          <div class="ps-text">本番前に親が一番やることは「何もしないこと」かもしれません。AIに最後まで頼るより、子どもを信じて送り出す言葉の方が100倍効きます。この子はもう十分やってきた——その事実を、まず親御さん自身が信じてください。</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /p2-content -->
+
+  <div class="pf-text">
+    <div class="pft-brand">あいこ｜AIのある生き方 © 2025｜note.com/fast_tucan8735</div>
+    <div class="pft-page">2 / 3</div>
+  </div>
+  <div class="page-footer"><div class="rainbow" style="height:5px;position:absolute;bottom:0;left:0;right:0;"></div></div>
+</div><!-- /page2 -->
+
+
+<!-- ═══════════════════════════════════════
+     PAGE 3 : NG活用 + シリーズマップ + CTA
+═══════════════════════════════════════ -->
+<div class="page">
+  <div class="rainbow"></div>
+
+  <div class="p3-header">
+    <div class="p3h-inner">
+      <div>
+        <div class="p3h-title">やってはいけないAI活用 ＆ シリーズ完全ガイド</div>
+        <div class="p3h-sub">元教員が見た「AI×中学受験の失敗パターン」と3冊シリーズの全体像</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NG SECTION -->
+  <div class="ng-section">
+    <div class="ng-title">親がやってしまいがちな「NG活用」5選</div>
+    <div class="ng-sub">AIを使っているのに成果が出ない家庭には、共通のパターンがあります。チェックして、今すぐ修正してください。</div>
+    <div class="ng-grid">
+
+      <div class="ng-card">
+        <div class="ng-card-head">
+          <div class="ng-icon">⚠️</div>
+          <div class="ng-card-title">NG①：宿題をAIに「全部やらせる」</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">「時間がないから」とAIに答えを出させてそのまま写す。短期的に宿題は終わるが、思考力が全く育たない。本番で「解けない」状態になります。</div>
+          <div class="ng-instead">「答えを言わず、考えるヒントだけ出して」に変える</div>
+        </div>
+      </div>
+
+      <div class="ng-card">
+        <div class="ng-card-head">
+          <div class="ng-icon">⚠️</div>
+          <div class="ng-card-title">NG②：AIを「子どもだけに使わせる」</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">親がルール設計せずに子どもに丸投げ。ゲームや動画の代わりにAIをダラダラ使う状態になり、学習効果がゼロになることが多い。</div>
+          <div class="ng-instead">「目的・時間・場所」を親が事前に設計してから使わせる</div>
+        </div>
+      </div>
+
+      <div class="ng-card">
+        <div class="ng-card-head">
+          <div class="ng-icon">⚠️</div>
+          <div class="ng-card-title">NG③：「全教科を一度に詰め込む」</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">AIで4教科を一度に補おうとして、どれも中途半端になる。AIが便利すぎるゆえに「あれもこれも」になりやすい。分散は効果を薄める。</div>
+          <div class="ng-instead">1回のセッションは1教科・1単元に絞る</div>
+        </div>
+      </div>
+
+      <div class="ng-card">
+        <div class="ng-card-head">
+          <div class="ng-icon">⚠️</div>
+          <div class="ng-card-title">NG④：本番直前に「新しい使い方を試す」</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">6年後半や本番前に「もっといいプロンプトがある」と聞いて急に変えようとする。慣れない使い方は混乱を生む。新しいことは4〜5年生で試す。</div>
+          <div class="ng-instead">6年後半からは「使い慣れたやり方」だけ使う</div>
+        </div>
+      </div>
+
+      <div class="ng-card">
+        <div class="ng-card-head">
+          <div class="ng-icon">⚠️</div>
+          <div class="ng-card-title">NG⑤：AIの答えを「すべて正しい」と信じる</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">AIは間違えます。特に計算・最新時事・学校別の入試傾向は精度が落ちる場合があります。「参考情報」として使い、重要な情報は塾・公式で確認を。</div>
+          <div class="ng-instead">「AIが言ってた」ではなく「AIを参考に調べた」という姿勢で</div>
+        </div>
+      </div>
+
+      <!-- 6th item: bonus tip -->
+      <div class="ng-card" style="border-color:rgba(58,158,122,.25);">
+        <div class="ng-card-head" style="background:var(--mint-lt); border-bottom-color:rgba(58,158,122,.15);">
+          <div class="ng-icon">💡</div>
+          <div class="ng-card-title" style="color:var(--mint);">BONUS：親がAIを「自分のために」使う</div>
+        </div>
+        <div class="ng-card-body">
+          <div class="ng-desc">子どものためだけでなく、「今日子どもに怒鳴ってしまった」「受験の不安を吐き出したい」という親御さん自身のケアにもAIを活用してください。</div>
+          <div class="ng-instead" style="color:var(--mint); background:var(--mint-lt);">「私の気持ちを整理させてください」とAIに相談してみて</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SERIES MAP -->
+  <div class="series-section">
+    <div class="sr-title">シリーズ3冊で「中学受験AI完全ガイド」が完成します</div>
+    <div class="series-map">
+
+      <div class="sm-item sm-1">
+        <div class="sm-num">1</div>
+        <div class="sm-body">
+          <div class="sm-info">
+            <div class="sm-vol">第1弾 ｜ 入門</div>
+            <div class="sm-name">「家庭学習×AI」でうちの子の成績が変わった話</div>
+            <div class="sm-desc">AI個別最適化の概念 / 3ステップ / 年齢別ツール / 思考力を守るルール / 特典：学習タイプ診断シート</div>
+          </div>
+          <div class="sm-meta">
+            <div class="sm-price">¥980</div>
+            <div class="sm-bonus">特典 Vol.1 付き</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-item sm-2">
+        <div class="sm-num">2</div>
+        <div class="sm-body">
+          <div class="sm-info">
+            <div class="sm-vol">第2弾 ｜ 実践ツール</div>
+            <div class="sm-name">「元教員が本気で作った」学年別・科目別AIプロンプト大全</div>
+            <div class="sm-desc">SAFO型フレーム / コピペプロンプト50選 / 学年×科目別設計 / 特典：SAFOテンプレートシート</div>
+          </div>
+          <div class="sm-meta">
+            <div class="sm-price">¥1,480</div>
+            <div class="sm-bonus">特典 Vol.2 付き</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sm-item sm-3">
+        <div class="sm-num">3</div>
+        <div class="sm-body">
+          <div class="sm-info">
+            <div class="sm-vol">第3弾 ｜ 戦略 ★本書</div>
+            <div class="sm-name">「AI時代の中学受験、"勝ちパターン"が変わった」親の新戦略</div>
+            <div class="sm-desc">塾×AI最適化 / 学年別ロードマップ / 4教科プロンプト集 / 親のメンタル管理 / 特典：本チェックリスト</div>
+          </div>
+          <div class="sm-meta">
+            <div class="sm-price">¥1,980</div>
+            <div class="sm-bonus">特典 Vol.3 付き</div>
+          </div>
+          <div class="sm-current">★ 今ここ</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOTAL BAR -->
+  <div class="total-bar">
+    <div>
+      <div class="tb-label">シリーズ3冊 合計</div>
+      <div class="tb-sub">特典PDF 3種（Vol.1〜3）セットで「AI×中学受験完全ガイド」が完成</div>
+    </div>
+    <div>
+      <div class="tb-val">¥4,460</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-final">
+    <div class="cf-left">
+      <div class="cf-title">第1弾・第2弾をまだ読んでいない方へ<br><em>シリーズを揃えると「設計→ツール→戦略」が完成します</em></div>
+      <div class="cf-desc">第1弾は「AI個別最適化」の入門、第2弾は「コピペで使えるプロンプト50選」。<br>この第3弾と合わせると、3年生から本番まで迷わない完全ガイドになります。<br>あいこのnoteプロフィールページからシリーズをまとめて読んでください。</div>
+    </div>
+    <div class="cf-right">
+      <div class="cf-note">note.com/fast_tucan8735</div>
+      <div class="cf-btn">▶ シリーズを読む</div>
+    </div>
+  </div>
+
+  <div class="pf-text">
+    <div class="pft-brand">あいこ｜AIのある生き方 © 2025｜note.com/fast_tucan8735</div>
+    <div class="pft-page">3 / 3</div>
+  </div>
+  <div class="page-footer"><div class="rainbow" style="height:5px;position:absolute;bottom:0;left:0;right:0;"></div></div>
+</div><!-- /page3 -->
+
+</body>
+</html>
